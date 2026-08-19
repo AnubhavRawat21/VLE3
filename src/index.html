@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps WebApp - Anubhav Rawat</title>
+    <style>
+        :root {
+            --bg-dark: #0d1117;
+            --card-bg: #161b22;
+            --border-color: #30363d;
+            --accent-blue: #58a6ff;
+            --accent-green: #238636;
+            --text-main: #c9d1d9;
+            --text-muted: #8b949e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .badge {
+            background-color: rgba(35, 134, 54, 0.2);
+            color: #3fb950;
+            border: 1px solid rgba(63, 185, 80, 0.4);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: #3fb950;
+            border-radius: 50%;
+        }
+
+        h1 {
+            color: var(--accent-blue);
+            font-size: 26px;
+            margin-bottom: 12px;
+        }
+
+        p.desc {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .details-box {
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #21262d;
+            font-size: 14px;
+        }
+
+        .row:last-child {
+            border-bottom: none;
+        }
+
+        .lbl {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .val {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .pipeline-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 16px;
+        }
+
+        .step-item {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .step-icon {
+            width: 32px;
+            height: 32px;
+            background-color: var(--accent-green);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>devops-webapp</h1>
+            <div class="badge">
+                <div class="dot"></div>
+                Live CD Active (Netlify)
+            </div>
+        </div>
+
+        <p class="desc">Virtual Lab Experiment 2: End-to-End DevOps Automation using GitHub Actions CI/CD pipeline, Slack ChatOps (#ci-cd-alerts), and Netlify CDN Static Hosting.</p>
+
+        <div class="details-box">
+            <div class="row">
+                <span class="lbl">DevOps Engineer:</span>
+                <span class="val">Anubhav Rawat</span>
+            </div>
+            <div class="row">
+                <span class="lbl">GitHub Repository:</span>
+                <span class="val">AnubhavRawat21/devops-webapp</span>
+            </div>
+            <div class="row">
+                <span class="lbl">CI/CD Engine:</span>
+                <span class="val">GitHub Actions</span>
+            </div>
+            <div class="row">
+                <span class="lbl">ChatOps Channel:</span>
+                <span class="val">Slack #ci-cd-alerts</span>
+            </div>
+            <div class="row">
+                <span class="lbl">Deployment Platform:</span>
+                <span class="val">Netlify Edge CDN</span>
+            </div>
+        </div>
+
+        <div class="pipeline-steps">
+            <div class="step-item">
+                <div class="step-icon">✓</div>
+                Git Push
+            </div>
+            <div class="step-item">
+                <div class="step-icon">✓</div>
+                GitHub Build
+            </div>
+            <div class="step-item">
+                <div class="step-icon">✓</div>
+                Slack Alert
+            </div>
+            <div class="step-item">
+                <div class="step-icon">✓</div>
+                Netlify Deploy
+            </div>
+        </div>
+
+        <footer style="margin-top:24px;">
+            VLE 2 - DevOps Engineering Lab Report | Anubhav Rawat
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+name: DevOps CI/CD & ChatOps Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-notify:
+    name: Build & ChatOps Alert
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Checkout Code
+        uses: actions/checkout@v4
+
+      - name: 2. Build Web Application
+        run: |
+          echo "Building devops-webapp for Anubhav Rawat..."
+          mkdir -p dist
+          cp src/index.html dist/index.html
+          echo "Build successful!"
+
+      - name: 3. Send ChatOps Success Notification to Slack (#ci-cd-alerts)
+        if: success()
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          curl -X POST -H 'Content-type: application/json' \
+            --data '{"text":"✅ *Build & Deployment Succeeded!*\n*Repo:* AnubhavRawat21/VLE3\n*Branch:* '${GITHUB_REF_NAME}'\n*Commit:* '${GITHUB_SHA:0:7}'\n*Author:* Anubhav Rawat\n*Channel:* #ci-cd-alerts\n*Status:* GitHub Actions Pipeline Executed & Netlify Sync Active"}' \
+            ${SLACK_WEBHOOK_URL}
+
+      - name: 4. Send ChatOps Failure Notification to Slack (#ci-cd-alerts)
+        if: failure()
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          curl -X POST -H 'Content-type: application/json' \
+            --data '{"text":"❌ *Build Failed!*\n*Repo:* AnubhavRawat21/VLE3\n*Commit:* '${GITHUB_SHA:0:7}'\n*Author:* Anubhav Rawat"}' \
+            ${SLACK_WEBHOOK_URL}
